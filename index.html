@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AZE Creator | Excellence Numérique</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --black: #0a0a0a;
+        }
+        body {
+            background-color: var(--black);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        .gold-text { color: var(--gold); }
+        .gold-bg { background-color: var(--gold); }
+        .gold-border { border-color: var(--gold); }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            filter: brightness(0.4);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.4s ease;
+        }
+        .glass-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
+        }
+
+        .lion-overlay {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80vw;
+            height: 80vh;
+            background: url('https://images.unsplash.com/photo-1546182990-dffeafbe841d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/contain no-repeat;
+            opacity: 0.05;
+            pointer-events: none;
+            mix-blend-mode: screen;
+            animation: breathe 8s infinite ease-in-out;
+        }
+
+        @keyframes breathe {
+            0%, 100% { opacity: 0.03; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 0.08; transform: translate(-50%, -50%) scale(1.05); }
+        }
+
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width .3s;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        .btn-gold {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            transition: all 0.3s;
+        }
+        .btn-gold:hover {
+            background: var(--gold);
+            color: black;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas pour l'arrière-plan 3D -->
+    <canvas id="bg-canvas"></canvas>
+    <div class="lion-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 px-6 py-4 flex justify-between items-center bg-black/50 backdrop-blur-md border-b border-white/5">
+        <div class="text-2xl font-bold tracking-widest gold-text">AZE <span class="text-white">CREATOR</span></div>
+        <div class="hidden md:flex space-x-8">
+            <a href="#accueil" class="nav-link">Accueil</a>
+            <a href="#services" class="nav-link">Services</a>
+            <a href="#propos" class="nav-link">L'Entreprise</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </div>
+        <button class="btn-gold px-6 py-2 rounded-full text-sm font-semibold uppercase tracking-widest">Collaborer</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="min-h-screen flex flex-col justify-center items-center text-center px-4">
+        <div class="mb-6 animate-pulse">
+            <i class="fa-solid fa-crown gold-text text-5xl"></i>
+        </div>
+        <h1 class="text-5xl md:text-8xl font-bold mb-6 tracking-tighter uppercase">
+            L'Élite du <span class="gold-text">Design</span>
+        </h1>
+        <p class="max-w-2xl text-lg text-gray-400 mb-10 leading-relaxed">
+            Propulsez votre identité vers de nouveaux sommets. **AZE Creator** est le carrefour de l'innovation numérique, 
+            de l'infographie de haute précision et des solutions créatives multifonctions.
+        </p>
+        <div class="flex flex-col md:flex-row gap-4">
+            <a href="#services" class="bg-white text-black px-8 py-4 rounded-sm font-bold hover:bg-[#D4AF37] transition-colors">DÉCOUVRIR NOS SERVICES</a>
+            <a href="#contact" class="border border-white/20 px-8 py-4 rounded-sm font-bold hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all">NOUS CONTACTER</a>
+        </div>
+    </section>
+
+    <!-- Section L'Entreprise (À Propos) -->
+    <section id="propos" class="py-24 px-6 md:px-24 bg-black/30">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4 uppercase">À Propos d'<span class="gold-text">AZE Creator</span></h2>
+                <div class="h-1 w-20 gold-bg mx-auto"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="glass-card p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold mb-4 gold-text">Une Vision Multifonction</h3>
+                    <p class="text-gray-300 leading-relaxed mb-4">
+                        **AZE Creator** n'est pas seulement un studio de design ; c'est un écosystème créatif complet. Nous opérons avec excellence dans le numérique, l'infographie, et bien d'autres domaines techniques et artistiques. 
+                    </p>
+                    <p class="text-gray-300 leading-relaxed">
+                        Chaque projet est traité comme une œuvre d'art unique, où la rigueur technologique rencontre l'audace esthétique. Notre mission est de transformer votre vision en une présence imposante sur le marché.
+                    </p>
+                </div>
+                <div class="relative group">
+                    <div class="absolute inset-0 gold-bg blur-3xl opacity-10 group-hover:opacity-20 transition-opacity"></div>
+                    <div class="relative border-l-4 gold-border pl-8 py-4">
+                        <p class="italic text-xl text-gray-200">
+                            "Le succès est un art que nous créons ensemble. AZE Creator est né de la volonté de repousser les limites du possible dans l'univers numérique."
+                        </p>
+                        <p class="mt-6 font-bold gold-text uppercase tracking-widest">— AHOUDJO ZABO EMMANUEL</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 px-6 md:px-24">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4 uppercase">Nos <span class="gold-text">Expertises</span></h2>
+            <div class="h-1 w-20 gold-bg mx-auto"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="glass-card p-10 rounded-xl text-center">
+                <div class="w-16 h-16 gold-border border rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fa-solid fa-pen-nib gold-text text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-4 uppercase tracking-wider">Infographie</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Identités visuelles, logos premium, chartes graphiques et supports publicitaires qui captivent au premier regard.</p>
+            </div>
+
+            <div class="glass-card p-10 rounded-xl text-center">
+                <div class="w-16 h-16 gold-bg flex items-center justify-center mx-auto mb-6 rounded-full shadow-lg shadow-yellow-600/20">
+                    <i class="fa-solid fa-code text-black text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-4 uppercase tracking-wider">Solutions Numériques</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Création de sites web haute performance, applications interactives et gestion de présence digitale stratégique.</p>
+            </div>
+
+            <div class="glass-card p-10 rounded-xl text-center">
+                <div class="w-16 h-16 gold-border border rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fa-solid fa-layer-group gold-text text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-4 uppercase tracking-wider">Multifonctions</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Audit digital, conseil stratégique, montage multimédia et bien d'autres services adaptés à vos besoins complexes.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-black/40">
+        <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-16">
+            <div>
+                <h2 class="text-4xl font-bold mb-6 uppercase">Contactez l'<span class="gold-text">Elite</span></h2>
+                <p class="text-gray-400 mb-8 leading-relaxed">
+                    Votre projet mérite l'excellence d'AZE Creator. Parlons de votre avenir dès maintenant.
+                </p>
+                <div class="space-y-6">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 rounded-full border gold-border flex items-center justify-center">
+                            <i class="fa-solid fa-envelope gold-text"></i>
+                        </div>
+                        <span class="text-gray-300">ahoudjoemmanuel8@gmail.com</span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 rounded-full border gold-border flex items-center justify-center">
+                            <i class="fa-solid fa-user-tie gold-text"></i>
+                        </div>
+                        <span class="text-gray-300">Fondé par AHOUDJO ZABO EMMANUEL</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card p-8 rounded-lg">
+                <form action="#" class="space-y-4" onsubmit="event.preventDefault(); messageSent();">
+                    <div class="grid grid-cols-2 gap-4">
+                        <input type="text" placeholder="Nom" class="w-full bg-white/5 border border-white/10 p-3 rounded focus:border-[#D4AF37] outline-none text-white">
+                        <input type="text" placeholder="Sujet" class="w-full bg-white/5 border border-white/10 p-3 rounded focus:border-[#D4AF37] outline-none text-white">
+                    </div>
+                    <input type="email" placeholder="Votre Email" class="w-full bg-white/5 border border-white/10 p-3 rounded focus:border-[#D4AF37] outline-none text-white">
+                    <textarea placeholder="Décrivez votre projet..." rows="4" class="w-full bg-white/5 border border-white/10 p-3 rounded focus:border-[#D4AF37] outline-none text-white"></textarea>
+                    <button type="submit" class="w-full gold-bg text-black font-bold py-3 rounded hover:brightness-110 transition-all uppercase tracking-widest">Soumettre le projet</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/5 text-center">
+        <div class="mb-6">
+            <span class="text-2xl font-bold tracking-widest gold-text">AZE <span class="text-white">CREATOR</span></span>
+        </div>
+        <p class="text-gray-400 text-sm max-w-md mx-auto px-4">
+            Une entreprise d'innovation digitale dirigée par l'expertise de 
+            <span class="text-white font-semibold">AHOUDJO ZABO EMMANUEL</span>.
+        </p>
+        <div class="flex justify-center space-x-6 mt-8 text-gray-500">
+            <i class="fa-brands fa-instagram hover:text-[#D4AF37] cursor-pointer transition-colors"></i>
+            <i class="fa-brands fa-linkedin hover:text-[#D4AF37] cursor-pointer transition-colors"></i>
+            <i class="fa-brands fa-behance hover:text-[#D4AF37] cursor-pointer transition-colors"></i>
+        </div>
+        <p class="mt-8 text-xs text-gray-600 uppercase tracking-widest">&copy; 2024 AZE CREATOR. Excellence & Innovation.</p>
+    </footer>
+
+    <script>
+        // --- THREE.JS BACKGROUND ---
+        let scene, camera, renderer, particles;
+
+        function init3D() {
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            
+            const canvas = document.getElementById('bg-canvas');
+            renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            const geometry = new THREE.BufferGeometry();
+            const count = 1500;
+            const positions = new Float32Array(count * 3);
+            const colors = new Float32Array(count * 3);
+
+            for (let i = 0; i < count * 3; i += 3) {
+                positions[i] = (Math.random() - 0.5) * 10;
+                positions[i+1] = (Math.random() - 0.5) * 10;
+                positions[i+2] = (Math.random() - 0.5) * 10;
+                
+                colors[i] = 0.83; 
+                colors[i+1] = 0.68;
+                colors[i+2] = 0.21;
+            }
+
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+            const material = new THREE.PointsMaterial({ 
+                size: 0.012, 
+                vertexColors: true,
+                transparent: true,
+                opacity: 0.4
+            });
+
+            particles = new THREE.Points(geometry, material);
+            scene.add(particles);
+
+            camera.position.z = 3;
+            animate();
+        }
+
+        function animate() {
+            if (!renderer || !scene || !camera) return;
+            requestAnimationFrame(animate);
+            if (particles) {
+                particles.rotation.y += 0.0008;
+                particles.rotation.x += 0.0004;
+            }
+            renderer.render(scene, camera);
+        }
+
+        window.addEventListener('resize', () => {
+            if (camera && renderer) {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            }
+        });
+
+        function messageSent() {
+            const form = event.target;
+            const btn = form.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = "MESSAGE ENVOYÉ AVEC SUCCÈS !";
+            btn.style.backgroundColor = "#22c55e";
+            btn.style.color = "white";
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.backgroundColor = "#D4AF37";
+                btn.style.color = "black";
+                btn.disabled = false;
+                form.reset();
+            }, 4000);
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            const lion = document.querySelector('.lion-overlay');
+            if (lion) {
+                const x = (window.innerWidth / 2 - e.pageX) / 60;
+                const y = (window.innerHeight / 2 - e.pageY) / 60;
+                lion.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) scale(1.03)`;
+            }
+        });
+
+        window.onload = init3D;
+    </script>
+</body>
+</html>
